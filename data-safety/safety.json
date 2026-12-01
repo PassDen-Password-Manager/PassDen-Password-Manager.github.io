@@ -1,0 +1,35 @@
+{
+  "docTitle": "PassDen Data Safety & Permissions Overview",
+  "effectiveDate": "December 1, 2026",
+  "lastUpdated": "December 1, 2026",
+  "developerName": "[DEVELOPER_NAME]",
+  "application": "PassDen (com.riyuk.passden, v1.0 • Target SDK 36)",
+  "contactEmail": "support@passden.app",
+  "sections": [
+    {
+      "id": "1",
+      "title": "1. Data Collection & Sharing Summary",
+      "content": "• Developer Backend Collection: NONE. PassDen has no developer-operated cloud server, no crash analytics, no usage tracking, and no advertisements. All vault items stay encrypted inside your device's private storage.\n• Data Shared with Third Parties: NO. PassDen never sells, rents, or shares user data with advertisers, data brokers, or third parties.\n• Bundled Google SDK Disclosures: PassDen integrates Google ML Kit Barcode Scanning (offline QR decoding), Google Identity Services (optional Drive AppData sign-in), and Google Play Billing (optional voluntary contributions). Per Google Play Data Safety guidelines, Google ML Kit's underlying transport component may transmit anonymized library initialization/performance diagnostics to Google.\n• Encryption in Transit: YES. All optional outbound network connections (Google Drive REST v3 APIs, Google Identity Services, Google Play Billing) strictly use HTTPS/TLS."
+    },
+    {
+      "id": "2",
+      "title": "2. Local Encrypted Storage & Volatile RAM Architecture",
+      "content": "• Encrypted Vault (passden_master_vault.pdv): Encrypted with AndroidKeyStore-backed AES-256-GCM. Stores your local profile, passwords, linked Autofill app/domain aliases, 2FA TOTP secrets, cards/bank passbooks, IDs, secure notes, and folders.\n• Security State (passden_security_state.pds): Stores irreversible salted PBKDF2-HMAC-SHA256 verifiers (120,000 iterations) for your PassDen ID and 6-digit App Lock PIN.\n• Password Generator History (passden_password_history.pdh): Stores up to 30 recent generated passwords encrypted on-device.\n• Passbook Photos (passbook_photos/): Optional compressed JPEG attachments (<= 360px, <= 96 KB, EXIF stripped) stored strictly in private app storage.\n• Volatile RAM-Only Autofill Caches: AutofillVaultIndex keeps non-secret metadata in RAM for instant matching (never plaintext passwords or TOTP keys), and AutofillSessionCache holds active usernames/emails in RAM for up to 10 minutes to assist two-step logins without writing to disk."
+    },
+    {
+      "id": "3",
+      "title": "3. Manifest Permissions & Zero-Permission Pickers",
+      "content": "• android.permission.CAMERA (Runtime, optional): Used solely for on-device CameraX + ML Kit scanning of 2FA QR codes.\n• android.permission.INTERNET & ACCESS_NETWORK_STATE: Used exclusively for optional user-triggered Google Drive AppData backup/restore, Google OAuth, and Google Play Billing.\n• android.permission.BIND_AUTOFILL_SERVICE: Binds PassDen as your Android Autofill provider only when explicitly enabled in Android System Settings.\n• Library-Merged Permissions: USE_BIOMETRIC / USE_FINGERPRINT (local biometric unlock), BILLING (Google Play Billing), and WorkManager permissions (WAKE_LOCK, RECEIVE_BOOT_COMPLETED, FOREGROUND_SERVICE) for scheduled user backups.\n• Zero Broad Storage/Location/Contact Permissions: PassDen declares NO READ_EXTERNAL_STORAGE, WRITE_EXTERNAL_STORAGE, READ_MEDIA_IMAGES, MANAGE_EXTERNAL_STORAGE, LOCATION, CONTACTS, SMS, RECORD_AUDIO, or AD_ID permissions. Media and backup folder access rely exclusively on Android Photo Picker and Storage Access Framework (SAF)."
+    },
+    {
+      "id": "4",
+      "title": "4. Google Drive AppData Scope & Optional Billing",
+      "content": "• Exact OAuth Scope: https://www.googleapis.com/auth/drive.appdata (Non-Sensitive scope). PassDen can only access its own hidden appDataFolder snapshot (passden_vault_backup.enc) and cannot see any files or folders in your visible Google Drive.\n• End-to-End Client Encryption: Your vault payload is encrypted on-device with AES-256-GCM + PBKDF2-HMAC-SHA256 using your 64-character Recovery Key before uploading to Google Drive.\n• Voluntary Contributions: Handled entirely by Google Play Billing UI and immediately consumed locally; PassDen does not collect credit card numbers or billing addresses."
+    },
+    {
+      "id": "5",
+      "title": "5. User Data Deletion & Revocation Controls",
+      "content": "• In-App Item & History Deletion: Permanently delete individual vault entries or clear Password Generator History anytime.\n• On-Device Backup Wipe: \"Turn Off & Delete Backups\" cancels background WorkManager jobs, deletes .passden files in your selected SAF folder, and releases folder permissions.\n• Google Drive Backup Wipe & OAuth Revocation: \"Turn Off & Delete Backup\" deletes passden_vault_backup.enc from your Google Drive appDataFolder, clears local account metadata, and revokes OAuth access. You can also revoke access anytime at https://myaccount.google.com/permissions.\n• Complete Device Wipe: Uninstalling PassDen or clearing App Storage in Android Settings permanently erases all local files, AndroidKeyStore keys, and preferences."
+    }
+  ]
+}
