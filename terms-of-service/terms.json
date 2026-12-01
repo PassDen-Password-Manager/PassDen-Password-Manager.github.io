@@ -1,0 +1,56 @@
+{
+  "docTitle": "PassDen Terms of Service",
+  "effectiveDate": "December 1, 2026",
+  "lastUpdated": "December 1, 2026",
+  "developerName": "[DEVELOPER_NAME]",
+  "application": "PassDen (com.riyuk.passden, v1.0)",
+  "contactEmail": "support@passden.app",
+  "jurisdiction": "[JURISDICTION]",
+  "sections": [
+    {
+      "id": "1",
+      "title": "1. Acceptance of Terms & License",
+      "content": "1.1 Binding Agreement\nBy installing, accessing, or using PassDen (\"the App\"), you agree to be bound by these Terms of Service (\"Terms\"). If you do not agree to these Terms, do not install or use the App and uninstall it immediately.\n\n1.2 Limited License\nSubject to your compliance with these Terms, the developer grants you a personal, non-exclusive, non-transferable, non-sublicensable, revocable license to download, install, and use PassDen on compatible Android devices (Android 7.0 / API 24 and higher) strictly for lawful personal or internal credential-management purposes.\n\n1.3 Eligibility\nYou must be at least the minimum age required to enter a binding agreement in your jurisdiction (and in no case under 13 years of age) or use the App under the supervision of a parent or legal guardian who accepts these Terms on your behalf."
+    },
+    {
+      "id": "2",
+      "title": "2. User Responsibility for Credentials, Master Keys & Recovery",
+      "content": "2.1 Zero-Knowledge & Local-Only Security Model\nPassDen operates as an offline-first, zero-knowledge vault. Your local vault, security state, and password generator history are encrypted locally using keys stored in AndroidKeyStore. The developer NEVER receives, stores, escrows, or has the technical capability to view, reset, bypass, or recover your PassDen ID, App Lock PIN, backup password, or 64-character hexadecimal Recovery Key.\n\n2.2 Sole Responsibility for Key Custody\nYou are solely responsible for safeguarding your PassDen ID, App Lock PIN, 64-character Recovery Key, backup passwords for .passden exports or Google Drive AppData backups, and the physical/biometric security of your Android device.\n\n2.3 Consequence of Lost Credentials & Lockouts\nEntering 5 consecutive incorrect PIN or PassDen ID attempts triggers temporary exponential cooldown lockouts (30 seconds, 60 seconds, then 5 minutes). If you permanently forget your PassDen ID (and backup password/Recovery Key) or lose your device without an accessible encrypted backup, your vault data CANNOT be recovered by the developer.\n\n2.4 Autofill, Clipboard & Sharing Risks\n• Autofill relies on Android's Autofill Framework and third-party app/browser metadata. You remain solely responsible for verifying the target app or website before confirming credential autofill, 2FA code fill, or saving credentials.\n• Copied secrets placed on the Android system clipboard (even where marked EXTRA_IS_SENSITIVE on Android 13+) are not automatically wiped by a background timer in v1.0 and may remain accessible in OS clipboard history until overwritten or manually cleared.\n• Using \"Share\" intentionally transmits plaintext text to another app you choose; the developer is not responsible for third-party apps receiving shared data.\n\n2.5 Offline Password Checkup & TOTP Authenticator Limitations\nPassword Checkup runs purely local heuristic, reuse, and static weak-pattern checks with zero external breach API calls. 2FA TOTP codes depend on accurate device system clock synchronization and safe backup of Base32 secrets."
+    },
+    {
+      "id": "3",
+      "title": "3. Backups, Device Loss & Data Integrity",
+      "content": "3.1 User Responsibility for Backups\nLocal vault encryption uses device-bound AndroidKeyStore keys that do not transfer across devices or survive factory resets or uninstalls. You are solely responsible for enabling and verifying On-Device Folder Backups (.passden) or optional Google Drive AppData Backup (passden_vault_backup.enc), and securely storing your 64-character Recovery Key offline.\n\n3.2 Automated Backup Overwrite Behavior & Cloud Dependencies\nAutomated On-Device Backups retain only the latest _PassDen_Backup_*.passden file in your chosen folder. Optional Google Drive Backup stores a single encrypted file (passden_vault_backup.enc) in your Google Account's hidden appDataFolder. Background backups depend on Android OS battery optimization policies, SAF folder permissions, and WorkManager network constraints.\n\n3.3 Vault Restore Overwrite & Deletion Permanence\nRestoring a .passden or Google Drive backup replaces the active local vault on the device. Permanently deleting items, letting trashed notes expire after 30 days, or wiping backups via \"Turn Off & Delete\" is irreversible."
+    },
+    {
+      "id": "4",
+      "title": "4. In-App Purchases & Voluntary Contributions (Google Play Billing)",
+      "content": "4.1 Voluntary Nature of Contributions\nPassDen's core password vault, 2FA authenticator, secure notes, cards/IDs, autofill, and backup features are provided without requiring payment. \"Support PassDen\" allows entirely voluntary consumable in-app contributions via Google Play Billing.\n\n4.2 No Unlocked Features or Equity\nVoluntary contributions are consumable tips/donations. They do NOT unlock additional software features, remove technical limitations, establish a paid support SLA, or create any ownership or partnership.\n\n4.3 Billing Processor, Pricing & Refunds\nAll transactions are processed exclusively by Google Play Store and immediately marked consumed upon completion. All refund requests, tax invoices, and payment disputes must be submitted directly through Google Play in accordance with Google Play's refund policies."
+    },
+    {
+      "id": "5",
+      "title": "5. Prohibited Uses & Restrictions",
+      "content": "You agree NOT to:\na) Use PassDen to store, facilitate, or conduct unlawful activity, credential stuffing, unauthorized system access, fraud, or distribution of stolen payment/identity data;\nb) Reverse engineer, decompile, disassemble, tamper with, or attempt to bypass cryptographic or Play Billing integrity mechanisms, except strictly as permitted by mandatory applicable law;\nc) Redistribute, repackage, resell, sublicense, or publish modified APK/AAB builds of PassDen as your own product;\nd) Interfere with Google Drive APIs, Google Play Billing services, or Android OS Autofill services through automated abuse."
+    },
+    {
+      "id": "6",
+      "title": "6. Intellectual Property, Branding & Open-Source Notices",
+      "content": "6.1 Ownership\nPassDen, including its name, application icon, UI design, custom card/ID SVG templates, brand catalog graphics, and original Kotlin/Compose source code, is the intellectual property of the developer and its licensors.\n\n6.2 Third-Party & Open-Source Software Notices\nPassDen incorporates third-party libraries governed by their respective licenses, including AndroidX / Jetpack Compose, Material 3, CameraX, WorkManager, Biometric, Autofill, DocumentFile, Lifecycle, Core, Splashscreen, ProfileInstaller, Kotlinx Coroutines, Coil & Coil-SVG, OkHttp, Haze, and Backdrop (Apache License 2.0), Android built-in system typography, and Google ML Kit Barcode Scanning, Play Services Auth, and Play Billing Library (Google APIs / Play SDK Terms). All third-party brand names and icons remain the trademarks of their respective owners."
+    },
+    {
+      "id": "7",
+      "title": "7. Disclaimer of Warranties",
+      "content": "TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, PASSDEN IS PROVIDED ON AN \"AS IS\" AND \"AS AVAILABLE\" BASIS WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED, OR STATUTORY, INCLUDING IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, NON-INFRINGEMENT, UNINTERRUPTED OPERATION, OR ABSOLUTE SECURITY AGAINST SOPHISTICATED MALWARE, COMPROMISED ANDROID DEVICES, OR THIRD-PARTY BREACHES. THE DEVELOPER DOES NOT WARRANT THAT AUTOFILL WILL FUNCTION ON EVERY THIRD-PARTY APP OR BROWSER VERSION, OR THAT BACKUPS WILL BE FREE FROM DEVICE STORAGE FAILURE OR CLOUD OUTAGES."
+    },
+    {
+      "id": "8",
+      "title": "8. Limitation of Liability",
+      "content": "8.1 Exclusion of Damages\nTO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE DEVELOPER BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR ANY LOSS OF DATA, LOSS OF CREDENTIALS, LOCKOUT FROM ACCOUNTS, LOSS OF FUNDS/CRYPTOCURRENCY/ASSETS, BUSINESS INTERRUPTION, OR LOSS OF PROFITS ARISING OUT OF OR RELATED TO YOUR USE OF PASSDEN.\n\n8.2 Liability Cap\nTO THE EXTENT ANY LIABILITY CANNOT BE EXCLUDED BY LAW, THE DEVELOPER'S TOTAL AGGREGATE LIABILITY SHALL NOT EXCEED THE GREATER OF (A) THE TOTAL VOLUNTARY AMOUNTS YOU ACTUALLY PAID FOR IN-APP PURCHASES IN PASSDEN DURING THE TWELVE (12) MONTHS PRECEDING THE EVENT, OR (B) FIFTY U.S. DOLLARS ($50 USD) OR ITS EQUIVALENT IN LOCAL CURRENCY.\n\n8.3 Mandatory Consumer Rights\nNothing in these Terms limits or excludes any warranty or liability that cannot lawfully be limited or excluded under mandatory consumer protection laws of your jurisdiction."
+    },
+    {
+      "id": "9",
+      "title": "9. Termination, Updates & Governing Law",
+      "content": "9.1 Termination\nYou may stop using PassDen at any time by deleting optional cloud backups, turning off Autofill, and uninstalling the App.\n\n9.2 Modifications & Entire Agreement\nWe may revise these Terms periodically. Continued use of PassDen after the effective date constitutes acceptance. Together with the PassDen Privacy Policy, these Terms constitute the entire agreement between you and the developer.\n\n9.3 Governing Law & Contact\nThese Terms are governed by the laws of the applicable jurisdiction without regard to conflict-of-law principles. For inquiries, contact support@passden.app."
+    }
+  ]
+}
