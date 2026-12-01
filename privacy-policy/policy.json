@@ -1,0 +1,37 @@
+{
+  "appName": "PassDen",
+  "lastUpdated": "December 1, 2026",
+  "contactEmail": "support@passden.app",
+  "sections": [
+    {
+      "id": "1",
+      "title": "1. Introduction",
+      "content": "Welcome to PassDen. PassDen is an offline, local-first password manager designed for Android. Your privacy is our core principle: we do not collect, transmit, or store your personal data or vault contents on any external server."
+    },
+    {
+      "id": "2",
+      "title": "2. Information We Collect",
+      "content": "PassDen collects zero personal information. We do not require an email address, phone number, or online account registration. There are no analytics SDKs, crash trackers, or third-party advertisements integrated into the app."
+    },
+    {
+      "id": "3",
+      "title": "3. Local Data Storage & Encryption",
+      "content": "All passwords, secure notes, and profile details are stored exclusively on your device's private storage and encrypted using AES-256-GCM with keys protected by Android Keystore."
+    },
+    {
+      "id": "4",
+      "title": "4. PassDen ID & App Lock",
+      "content": "PassDen supports a 6-digit App Lock PIN, device Biometric Authentication (handled solely by Android OS), and an alphanumeric PassDen ID for backup encryption and lock recovery. None of these credentials ever leave your device."
+    },
+    {
+      "id": "5",
+      "title": "5. Backup and Restore",
+      "content": "PassDen uses Android's Storage Access Framework (SAF) to save encrypted .passden backup files to a folder you choose. Because there is no cloud server, uninstalling the app without an external backup—or forgetting your PassDen ID—means your data cannot be recovered by us."
+    },
+    {
+      "id": "6",
+      "title": "6. Contact Information",
+      "content": "If you have questions about this Privacy Policy, you can contact us at support@passden.app."
+    }
+  ]
+}
